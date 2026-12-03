@@ -1,0 +1,302 @@
+/* Noodle's home page. site.css is loaded first and holds the tokens every page shares (the wall, its ink,
+   the poster face). This file is the home page only. The plan is in web/DIRECTION.md:
+   1 the song (a mood ground) · 2 the wall · 3 the app (Night) · 4 Free and Plus (the wall) · 5 the foot (the mood). */
+
+/* A mood is a ground, its ink, a deep (outlines), a soft (second text) and five pen colours. From the app. */
+.m-dusk  { --ground: #1D45D8; --ink: #FFF3DC; --deep: #0A2166; --soft: #DCE3FF; --hair: rgba(255,243,220,.24); --tint: rgba(10,33,102,.62);
+           --keys: #FFF3DC; --bass: #FF8A3D; --bells: #FFD21F; --pluck: #5FF0B5; --pad: #FF7FAE; }
+.m-ember { --ground: #C2301C; --ink: #FFF3DC; --deep: #4A0D05; --soft: #FFE9DE; --hair: rgba(255,243,220,.26); --tint: rgba(74,13,5,.6);
+           --keys: #FFF3DC; --bass: #FFA75A; --bells: #FFD21F; --pluck: #6FF2BD; --pad: #FF9CC0; }
+.m-moss  { --ground: #0F6B40; --ink: #FFF3DC; --deep: #06301F; --soft: #D8F3E6; --hair: rgba(255,243,220,.24); --tint: rgba(6,48,31,.6);
+           --keys: #FFF3DC; --bass: #FF9A4D; --bells: #FFD21F; --pluck: #7CF5C6; --pad: #FF8DB6; }
+.m-night { --ground: #15141B; --ink: #F6F1E7; --deep: #000000; --soft: #B9B4C4; --hair: rgba(246,241,231,.18); --tint: rgba(44,42,54,.72);
+           --keys: #F6F1E7; --bass: #FF8A3D; --bells: #FFD21F; --pluck: #5FF0B5; --pad: #FF7FAE; }
+.m-paper { --ground: #F6F8F3; --ink: #1B1F2A; --deep: #1B1F2A; --soft: #5A6472; --hair: rgba(27,31,42,.14); --tint: rgba(255,255,255,.7);
+           --keys: #2456E8; --bass: #F26A1B; --bells: #F5A800; --pluck: #17A66B; --pad: #E8508F; }
+.m-paper.dots { background-image: radial-gradient(circle, #C3CDC8 1.15px, transparent 1.5px); background-size: 18px 18px; background-position: 3px 7px; }
+
+body.home { -webkit-font-smoothing: antialiased; overflow-x: clip; background-color: #1D45D8; }   /* the mood shows past the top and the bottom of the page; home.js keeps it in step */
+.home :where(h1, h2, h3, p, ul, figure) { margin: 0; padding: 0; }
+:where(.home) button { font: inherit; color: inherit; border: 0; padding: 0; margin: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.home :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 10px; }
+.home .capsule:focus-visible { outline-color: var(--ink); border-radius: 28px; }
+.home .song:focus-visible { border-radius: 24px; } .home .mood:focus-visible { border-radius: 22px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 50; background: #1B1F2A; color: #F4F2ED; padding: 12px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* the poster face: every line set to the full measure, as the app sets a song's title */
+.display { font-family: var(--display); font-stretch: 62%; font-weight: 900; text-transform: uppercase; letter-spacing: -.006em; line-height: .86; font-size: clamp(40px, 11vw, 120px); }
+.fit > span { display: block; }
+.js .fit > span { width: max-content; white-space: nowrap; }
+
+/* strokes are flat ink with round ends; the app's own objects carry an outline and one hard shadow */
+path.st { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 9; }
+.m-paper path.st { mix-blend-mode: multiply; opacity: .93; }
+.nd { filter: drop-shadow(0 2px 0 var(--deep)); }
+.playhead { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.pip .ring { fill: #fff; stroke: var(--deep); stroke-width: 2.5; }
+.guide path { fill: none; stroke: var(--soft); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 16; opacity: .85; }
+.guide text { fill: var(--soft); font-family: var(--text); font-weight: 700; }
+
+.capsule { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 56px; padding: 0 26px; border-radius: 28px;
+  background: var(--ink); color: var(--ground); font-size: 17px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.capsule svg { width: 24px; height: 24px; flex: none; }
+
+/* ---------- 1. The song ---------- */
+.hero { position: relative; background-color: var(--ground); color: var(--ink); overflow: clip; }
+.scene { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; padding-bottom: 60px; background-color: var(--ground); color: var(--ink); }
+.hero .bar { position: relative; z-index: 5; padding: 0 40px; }
+.hero .bar nav a { color: var(--soft); }
+.hero .bar .home { min-height: 44px; gap: 12px; }
+.hero .bar .logo { width: 22px; height: 44px; overflow: visible; filter: drop-shadow(0 2px 0 var(--deep)); }
+.soon-chip { display: none; font-size: 14px; font-weight: 700; color: var(--soft); text-decoration: none; }
+a.soon-chip { color: var(--ground); background: var(--ink); padding: 0 16px; height: 40px; border-radius: 20px; align-items: center; }
+
+.words { position: relative; z-index: 2; pointer-events: none; padding: 16px 0 0 40px; width: min(47vw, 700px, 82svh); }
+.words h1 span { margin-left: -.03em; }
+.words .sub { margin-top: 18px; max-width: 31em; font-size: 19px; line-height: 1.4; font-weight: 600; color: var(--soft); text-wrap: balance; }
+.words .meta { margin-top: 20px; font-size: 14px; font-weight: 600; letter-spacing: .1px; color: var(--soft); }
+.words .sub, .words .meta { -webkit-text-stroke: 6px var(--ground); paint-order: stroke fill; }
+.strip { display: flex; gap: 4px; margin-top: 10px; max-width: 420px; }
+.strip i { flex: 1; height: 5px; border-radius: 3px; background: var(--hair); }
+.strip i.done { background: var(--ink); opacity: .5; } .strip i.now { background: var(--ink); }
+
+.stage { position: absolute; inset: 0 0 60px 0; touch-action: pan-y; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.stage .back { z-index: 1; }
+.stage .front { z-index: 3; }
+.stage .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; }
+.stage.rubbing { cursor: cell; }
+
+.dock { position: relative; z-index: 4; margin-top: auto; padding: 0 40px; display: flex; align-items: flex-end; gap: 44px; pointer-events: none; }
+.dock > * { pointer-events: auto; }
+.pens { display: flex; align-items: flex-end; gap: 14px; }
+.pen { width: 58px; white-space: nowrap; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--soft); border-radius: 12px; transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+.pen svg { display: block; width: 58px; height: 88px; overflow: visible; filter: drop-shadow(0 2.5px 0 var(--deep)); }
+.pen[aria-pressed="true"] { color: var(--ink); font-weight: 700; transform: translateY(-12px); }
+.pen .cap-off { display: none; }
+.pen[aria-pressed="true"] .cap-on { display: none; } .pen[aria-pressed="true"] .cap-off { display: inline; }
+
+/* the moods: each swatch is half its ink, half its ground, as in the app's mood menu */
+.moods { padding-bottom: 6px; }
+.mood-name { font-size: 12px; font-weight: 700; color: var(--ink); padding-left: 9px; }
+.swatches { display: flex; margin-top: 4px; }
+.mood { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+.mood i { width: 26px; height: 26px; border-radius: 13px; background-color: var(--ground); box-shadow: 0 0 0 2px currentColor; }
+.mood i.dots { background-size: 6px 6px; background-position: 1px 1px; background-image: radial-gradient(circle, #9AA7A0 1px, transparent 1.3px); }
+.mood[aria-pressed="true"] { transform: translateY(-6px); }
+.mood[aria-pressed="true"] i { box-shadow: 0 0 0 2px currentColor, 0 0 0 4.5px transparent, 0 0 0 6.5px currentColor; }
+
+.go { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.soon { font-size: 15px; font-weight: 600; color: var(--soft); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+a.soon { color: var(--ink); }
+.play { padding: 0 26px 0 20px; box-shadow: 0 12px 22px -10px color-mix(in srgb, var(--deep) 75%, transparent); }
+.play:active, .share:active, .get-it:active { transform: scale(.97); }
+.pen:active svg, .mood:active i, .song:active .tile { transform: scale(.96); }
+
+/* the pour: the old first screen is a frozen copy, wiped away to the right behind the app's wavy edge */
+.scene.ghost { position: absolute; inset: 0; z-index: 20; min-height: 0; pointer-events: none; }
+.ghost.pour {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1206 874' preserveAspectRatio='none'%3E%3Cpath d='M1206,0 H456 C496,58 438,104 466,168 C500,232 562,286 500,366 C462,418 472,470 488,522 C508,590 432,644 458,716 C476,776 450,828 466,874 H1206 Z'/%3E%3C/svg%3E") no-repeat 100% 0 / 300% 100%;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1206 874' preserveAspectRatio='none'%3E%3Cpath d='M1206,0 H456 C496,58 438,104 466,168 C500,232 562,286 500,366 C462,418 472,470 488,522 C508,590 432,644 458,716 C476,776 450,828 466,874 H1206 Z'/%3E%3C/svg%3E") no-repeat 100% 0 / 300% 100%; }
+.ghost.pour.pouring { -webkit-mask-position: 0% 0; mask-position: 0% 0; transition: -webkit-mask-position 1.05s cubic-bezier(.4,.4,.3,1), mask-position 1.05s cubic-bezier(.4,.4,.3,1); }
+.ghost.fade.pouring { opacity: 0; transition: opacity .2s linear; }
+
+/* ---------- 2. The wall ---------- */
+.wall { position: relative; z-index: 6; margin-top: -44px; border-radius: 28px 28px 0 0; background: var(--wall); color: var(--ink); padding: 72px 40px 150px; }
+.wall h2 { font-size: clamp(44px, 9.6vw, 140px); letter-spacing: -.006em; line-height: .86; }
+.wall h2 .brk { display: none; }
+.rail { position: relative; z-index: 1; margin-top: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+/* fly-posted: every other poster is pasted a little higher, over the foot of the title */
+@media (min-width: 1101px) { .rail > :nth-child(odd) { transform: translateY(-48px); } .wall .lede { margin-top: 28px; } }
+.song { display: block; min-width: 0; text-align: left; border-radius: 24px; }
+.tile { display: block; position: relative; aspect-ratio: 180 / 208; border-radius: 24px; overflow: hidden; background-color: var(--ground); color: var(--ink);
+  box-shadow: 0 1px 1px rgba(30,24,10,.10), 0 16px 26px -16px rgba(30,24,10,.45), inset 0 0 0 1px rgba(255,255,255,.08); }
+.tile.m-paper { box-shadow: 0 1px 1px rgba(30,24,10,.08), 0 16px 26px -16px rgba(30,24,10,.4), inset 0 0 0 1px rgba(27,31,42,.10); }
+.tile .title { display: block; margin: 7.2% 6.6% 0; font-size: clamp(22px, 3.4vw, 50px); letter-spacing: 0; line-height: .9; }
+.tile svg.art { position: absolute; left: 0; right: 0; bottom: 2%; width: 100%; height: 43%; overflow: visible; }
+.tile path.st { stroke-width: 6.5; }
+.tile .playhead { stroke-width: 2.4; }
+.tile-go { position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 18px; display: grid; place-items: center; background: var(--ink); color: var(--ground);
+  box-shadow: 0 6px 12px -6px color-mix(in srgb, var(--deep) 80%, transparent); }
+.tile-go svg { width: 18px; height: 18px; }
+.song .when { margin: 8px 4px 0; font-size: 13px; font-weight: 500; color: var(--soft); display: flex; justify-content: space-between; }
+.song .when b { font-weight: 600; color: var(--ink); }
+.wall .lede { margin-top: 36px; max-width: 34em; font-size: 19px; line-height: 1.45; font-weight: 600; color: var(--ink); text-wrap: balance; }
+
+/* ---------- 3. The app ---------- */
+.app { position: relative; z-index: 7; background-color: var(--ground); color: var(--ink); padding: 0 40px 120px; color-scheme: dark; }
+/* Night comes in over the wall behind the same kind of wavy edge the moods pour in behind */
+.app::before { content: ""; position: absolute; left: 0; right: 0; top: -47px; height: 48px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%2315141B' d='M0,48 V30 C90,6 190,44 330,26 S560,2 700,22 S930,46 1060,22 S1300,4 1440,26 V48 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.app-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 590px; gap: 48px; align-items: center; }
+.app-words { min-width: 0; padding-top: 40px; }
+.app h2 { font-size: clamp(44px, 8vw, 120px); letter-spacing: -.006em; line-height: .86; }
+.app .lede { margin-top: 22px; font-size: 22px; line-height: 1.36; font-weight: 700; color: var(--ink); }
+.app .small { margin-top: 8px; max-width: 26em; font-size: 17px; line-height: 1.5; color: var(--soft); }
+/* the real app, lit on the dark, crossing up over the wave */
+.devices { position: relative; margin-top: -110px; padding: 0 44px 0 86px; }
+.devices img { display: block; width: 100%; height: auto; }
+.ipad, .iphone { position: relative; }
+.ipad .glass { border-radius: 30px; overflow: hidden; box-shadow: 0 0 0 10px #0B0A10, 0 0 0 11.5px rgba(246,241,231,.3), 0 50px 90px -40px #000; }
+.iphone { position: absolute; left: 0; bottom: -52px; width: 212px; }
+.iphone .glass { border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 7px #0B0A10, 0 0 0 8.5px rgba(246,241,231,.34), 0 40px 70px -30px #000; }
+/* what each capture shows, stuck across its edge like a label */
+.tag { position: absolute; z-index: 2; width: max-content; max-width: min(540px, 84vw); font-size: 34px; letter-spacing: 0; line-height: 1; padding: 10px 14px 7px; border-radius: 10px;
+  background: var(--ink); color: var(--ground); box-shadow: 0 3px 0 #000; }
+.ipad .tag { right: -40px; bottom: calc(100% - 15px); }
+.iphone .tag { left: -34px; bottom: -29px; }
+
+/* ---------- 4. Free and Plus ---------- */
+.cost { background: var(--wall); color: var(--ink); padding: 104px 40px 110px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { position: relative; border-radius: 28px; background-color: var(--ground); color: var(--ink); padding: 34px 36px 26px; display: flex; flex-direction: column;
+  box-shadow: 0 1px 1px rgba(30,24,10,.14), 0 28px 50px -26px rgba(30,24,10,.5), inset 0 0 0 1px var(--hair); }
+.card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px 24px; }
+.card h3 { font-size: clamp(44px, 6.2vw, 92px); letter-spacing: -.006em; line-height: .86; }
+.card h3 span { display: block; white-space: nowrap; }
+/* the price is the poster's big figure */
+.price { text-align: right; margin-left: auto; }
+.price b { display: block; font-size: clamp(48px, 6.2vw, 92px); font-weight: 900; letter-spacing: -.006em; line-height: .86; }
+.price span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.35; font-weight: 600; color: var(--soft); }
+.price span:first-of-type { margin-top: 12px; font-size: 17px; color: var(--ink); }
+.card ul { list-style: none; margin-top: 30px; }
+.card li { position: relative; padding-left: 22px; margin-top: 8px; font-size: 19px; line-height: 1.4; font-weight: 600; }
+.card li::before { content: ""; position: absolute; left: 2px; top: .58em; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.bars { margin-top: auto; padding-top: 30px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px 4px; }
+.bars i { height: 5px; border-radius: 3px; background: var(--ink); }
+.card .print { display: flex; justify-content: space-between; margin-top: 14px; font-size: 22px; letter-spacing: .3px; line-height: 1; }
+.sitter { position: absolute; right: 44px; top: -92px; width: 62px; height: 124px; overflow: visible; }
+.terms { margin-top: 30px; max-width: 46em; font-size: 17px; line-height: 1.5; color: var(--soft); }
+.terms a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
+
+/* ---------- 5. The foot ---------- */
+.home footer.foot { margin: 0; border: 0; display: block; font-size: 17px; background-color: var(--ground); color: var(--ink); padding: 104px 40px 56px; }
+.foot-title { position: relative; }
+.foot h2 { font-size: clamp(40px, 9vw, 150px); letter-spacing: -.006em; line-height: .86; }
+/* Noodle stands on the second line, in the room the first line leaves */
+.stander { position: absolute; right: 4%; bottom: 45.4%; height: 62%; width: auto; aspect-ratio: 42 / 76; overflow: visible; }
+.foot .req { margin-top: 26px; font-size: 19px; font-weight: 600; color: var(--soft); }
+.foot .acts { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.share.quiet { height: 44px; padding: 0 4px; background: none; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.foot nav { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 4px 26px; margin-left: -2px; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--ink); text-underline-offset: 4px; }
+
+/* launch day, on a phone: one bar carries the one action once the first screen has gone */
+.getbar { position: fixed; z-index: 30; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); display: none; }
+.getbar a { display: flex; width: 100%; background: #1B1F2A; color: #F4F2ED; box-shadow: 0 14px 24px -12px rgba(20,16,6,.6); }
+
+@media (prefers-color-scheme: dark) {
+  body.home { --wall: #1F2026; --lift: #282930; }
+  .tile { box-shadow: 0 1px 1px rgba(0,0,0,.4), 0 16px 26px -16px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,243,220,.16); }
+  .card { box-shadow: 0 1px 1px rgba(0,0,0,.4), 0 28px 50px -26px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,243,220,.16); }
+}
+
+.shot .bar, .shot .words, .shot .dock, .shot .guide { visibility: hidden; }
+
+/* ---------- a short desktop window ---------- */
+@media (min-width: 900px) and (max-height: 760px) {
+  .words .meta, .strip { display: none; }
+  .words .sub { font-size: 17px; margin-top: 12px; }
+}
+
+/* ---------- tablet and phone ---------- */
+@media (max-width: 1100px) {
+  .rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; margin-top: 20px; }
+  .tile .title { font-size: clamp(22px, 6.4vw, 64px); }
+  .app-in { grid-template-columns: minmax(0, 1fr) 440px; gap: 32px; }
+  .devices { padding: 0 30px 0 64px; }
+  .iphone { width: 150px; }
+  .iphone .glass { border-radius: 25px; }
+  .tag { font-size: 26px; }
+  .ipad .tag { right: -26px; }
+}
+@media (max-width: 899px) {
+  .scene { padding-bottom: 56px; }
+  .hero .bar { height: 56px; padding: 0 16px; }
+  .hero .bar nav { display: none; }
+  .soon-chip { display: inline-flex; }
+  .words { width: auto; padding: 4px 16px 0; }
+  .words .sub { font-size: 17px; margin-top: 12px; }
+  .words .meta, .strip { display: none; }
+  .stage { position: relative; inset: auto; flex: 1; min-height: 150px; margin: 6px 0 16px; }
+  .playhead { stroke-width: 3; }
+  .dock { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; padding: 0 16px; }
+  .pens { flex: 0 0 100%; justify-content: space-between; gap: 0; }
+  .pen { width: auto; min-width: 46px; } .pen svg { width: 46px; height: 70px; }
+  .hero .bar .logo { width: 20px; height: 40px; }
+  .moods { flex: 1 1 150px; min-width: 0; padding-bottom: 2px; }
+  .mood-name { padding-left: 5px; }
+  .swatches { margin: 2px 0 0 -4px; max-width: 200px; }
+  .mood { flex: 1 1 36px; min-width: 30px; width: auto; height: 44px; }
+  .go { flex: 0 0 auto; margin: 0; } .go .soon { display: none; }
+  .play { height: 52px; padding: 0 22px 0 16px; }
+
+  .wall { padding: 48px 16px 120px; }
+  .wall h2 .brk { display: inline; }
+  .rail { margin-top: -40px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin-inline: -16px; padding: 0 16px 22px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { flex: 0 0 58%; scroll-snap-align: center; }
+  .rail > :nth-child(even) { margin-top: 34px; }
+  .tile .title { font-size: 40px; }
+  .wall .lede { margin-top: 10px; font-size: 17px; }
+
+  .app { padding: 0 16px 84px; }
+  .app::before { top: -27px; height: 28px; }
+  .app-in { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 0; }
+  .app-words { padding-top: 84px; }
+  .app .lede { font-size: 19px; }
+  .devices { margin: -78px auto 0; width: min(84%, 420px); padding: 0 10px 0 50px; }
+  .iphone { width: 40%; bottom: -34px; }
+  .iphone .glass { border-radius: 22px; box-shadow: 0 0 0 5px #0B0A10, 0 0 0 6px rgba(246,241,231,.34), 0 30px 50px -24px #000; }
+  .ipad .glass { border-radius: 20px; box-shadow: 0 0 0 7px #0B0A10, 0 0 0 8px rgba(246,241,231,.3), 0 40px 70px -34px #000; }
+  .tag { font-size: 21px; padding: 8px 10px 5px; border-radius: 8px; }
+  .ipad .tag { right: -14px; bottom: calc(100% - 17px); }
+  .iphone .tag { left: -24px; bottom: -16px; }
+
+  .cost { padding: 96px 16px 72px; }
+  .card { padding: 24px 22px 20px; }
+  .card li { font-size: 17px; }
+  .card .print { font-size: 18px; }
+  .price b { font-size: 54px; }
+  .price span { font-size: 13px; } .price span:first-of-type { font-size: 14px; margin-top: 8px; }
+
+  .home footer.foot { padding: 84px 16px calc(40px + env(safe-area-inset-bottom)); }
+  .stander { right: 6%; height: 70%; }
+  .foot .req { font-size: 17px; }
+  .has-store .getbar.on:not(.rest) { display: block; }
+  .has-store footer.foot { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 699px) {
+  .cards { grid-template-columns: 1fr; gap: 64px; }
+  .sitter { right: 22px; top: -52px; width: 34px; height: 68px; }
+}
+/* a tablet: the pens stay a rack, not a row of posts */
+@media (min-width: 600px) and (max-width: 899px) {
+  .pens { justify-content: flex-start; gap: 50px; }
+}
+/* a very narrow screen, or the page zoomed to 400%: the button gets a row of its own */
+@media (max-width: 339px) {
+  .go { flex: 0 0 100%; } .play { width: 100%; }
+}
+/* phones, tablets and narrow windows: the plan's name, then its price under it */
+@media (max-width: 1100px) {
+  .card-top { display: block; }
+  .price { text-align: left; margin: 12px 0 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .song:hover .tile-go { transform: scale(1.08); }
+  .tile-go { transition: transform .15s cubic-bezier(.2,.8,.2,1); }
+  .mood:hover, .pen:hover { transform: translateY(-4px); }
+  .pen[aria-pressed="true"]:hover { transform: translateY(-12px); } .mood[aria-pressed="true"]:hover { transform: translateY(-6px); }
+}
+@media (forced-colors: active) {
+  .capsule, .tile, .card, .mood i, .tile-go, .glass, .tag { border: 1px solid CanvasText; }
+  .pen, .mood, .song { outline: 1px solid ButtonText; outline-offset: 2px; }
+  .m-paper path.st { mix-blend-mode: normal; opacity: 1; }   /* multiply against a forced black ground makes ink vanish */
+  .strip i, .bars i { background: CanvasText; forced-color-adjust: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pen, .mood, .tile-go { transition: none; }
+}

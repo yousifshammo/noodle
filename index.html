@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noodle: draw a line, hear it sing</title>
+<meta name="description" content="Noodle is a drawing app for iPhone and iPad that sings what you draw. Pick a pen and try it on this page.">
+<meta name="theme-color" content="#1D45D8">
+<meta property="og:title" content="Noodle: draw a line, hear it sing">
+<meta property="og:description" content="A drawing app for iPhone and iPad that sings what you draw.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yousifshammo.github.io/noodle/">
+<meta property="og:image" content="https://yousifshammo.github.io/noodle/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yousifshammo.github.io/noodle/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.png" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body class="home">
+<a class="skip" href="#wall">Skip to the songs</a>
+
+<!-- 1. The song: the app's draw screen, working. Pick a pen, draw a line, hear it. -->
+<section class="hero m-dusk" id="song">
+  <div class="scene">
+    <header class="bar">
+      <a class="home" href="./"><svg class="logo" viewBox="-21 -9 42 84" width="22" height="44" aria-hidden="true"><path d="M0,56 q-11,-10 0,-20 q11,-10 0,-20 q-8,-8 0,-15" style="fill: none; stroke: var(--deep); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round"/><path d="M0,56 q-11,-10 0,-20 q11,-10 0,-20 q-8,-8 0,-15" style="fill: none; stroke: var(--bells); stroke-width: 16.5; stroke-linecap: round; stroke-linejoin: round"/><circle cx="-4.6" cy="1.6" r="4.3" style="fill: #fff; stroke: var(--deep); stroke-width: 1.8"/><circle cx="5" cy="1.6" r="4.3" style="fill: #fff; stroke: var(--deep); stroke-width: 1.8"/><circle cx="-3.9" cy="2.6" r="1.9" style="fill: var(--deep)"/><circle cx="5.7" cy="2.6" r="1.9" style="fill: var(--deep)"/><path d="M-3.6,9.8 q3.8,3.6 7.6,0" style="fill: none; stroke: var(--deep); stroke-width: 2; stroke-linecap: round"/></svg>Noodle</a>
+      <nav aria-label="Pages"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+      <p class="soon-chip" data-soon="short">Coming soon</p>
+    </header>
+
+    <div class="words">
+      <h1 class="display fit"><span>Draw a line.</span><span>Hear it sing.</span></h1>
+      <p class="sub">Noodle rides across your drawing. Every line it meets, it sings. Pick a pen and try it here.</p>
+      <p class="meta">Loops every 20 seconds.</p>
+      <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="stage">
+      <svg class="back" role="img" aria-label="A song you can draw on. Hills, a house, a sun and two birds are drawn in five colours, and Noodle rides a line across them."></svg>
+      <svg class="front" aria-hidden="true"></svg>
+      <noscript><picture><source media="(max-width: 899px)" srcset="img/song-tall.jpg"><img class="still" src="img/song-wide.jpg" alt="A drawing of hills, a house, a sun and two birds, with Noodle riding a line across it."></picture></noscript>
+    </div>
+
+    <div class="dock">
+      <div class="pens" role="group" aria-label="Pens"></div>
+      <div class="moods" role="group" aria-label="Mood">
+        <p class="mood-name" aria-live="polite"></p>
+        <div class="swatches"></div>
+      </div>
+      <div class="go">
+        <p class="soon" data-soon="long">Coming soon to the App Store.</p>
+        <button class="capsule play" type="button"><span class="ic"></span><span class="label">Hear it sing</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- 2. The wall: every song is a poster. Tap one and it plays. -->
+<section class="wall" id="wall">
+  <h2 class="display fit"><span>Every song <br class="brk">is a poster.</span></h2>
+  <div class="rail"></div>
+  <p class="lede">Its name goes across the top. Share it as a video, tall or square. Every poster plays. Try one.</p>
+</section>
+
+<!-- 3. The app: two real captures, lit on the dark, each with the one thing it shows. -->
+<section class="app m-night" id="app">
+  <div class="app-in">
+    <div class="app-words">
+      <h2 class="display fit" data-cap=".25"><span>The app</span><span>does more.</span></h2>
+      <p class="lede">No ads. No account.</p>
+      <p class="small">A real eraser. Pinch to zoom. It saves itself. Made for iPhone and iPad.</p>
+    </div>
+    <div class="devices">
+      <figure class="ipad">
+        <div class="glass"><img src="img/ipad-pens.jpg" width="923" height="1340" loading="lazy" alt="Noodle on an iPad. A song called All five at once: five lines, one drawn with each pen."></div>
+        <figcaption class="tag display" data-wd-float>The song grows as you draw.</figcaption>
+      </figure>
+      <figure class="iphone">
+        <div class="glass"><img src="img/iphone-pour.jpg" width="478" height="1040" loading="lazy" alt="Noodle on an iPhone. A red mood called Ember is pouring across a blue song."></div>
+        <figcaption class="tag display" data-wd-float>Pick a mood. Watch it pour.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Free and Plus: two posters, each with its price as the big figure. Free is on Paper, the free mood. -->
+<section class="cost" id="plus">
+  <h2 class="sr">What it costs</h2>
+  <div class="cards">
+    <article class="card m-paper dots">
+      <div class="card-top">
+        <h3 class="display"><span>Free.</span><span>No ads.</span></h3>
+        <p class="price"><b class="display">$0</b><span>for as long as you like.</span></p>
+      </div>
+      <ul>
+        <li>All five pens</li>
+        <li>Paper, plus one more mood you choose</li>
+        <li>Songs up to 8 bars, about 20 seconds</li>
+        <li>Six songs on your wall</li>
+        <li>Videos have a small Noodle mark</li>
+      </ul>
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="print display"><span>8 bars</span><span>20 seconds</span></p>
+    </article>
+    <article class="card m-dusk">
+      <svg class="sitter" viewBox="-21 -9 42 84" aria-hidden="true"></svg>
+      <div class="card-top">
+        <h3 class="display"><span>Noodle</span><span>Plus.</span></h3>
+        <p class="price"><b class="display">$29.99</b><span>a year, after 7 days free.</span><span>Or $5.99 a month. US prices.</span></p>
+      </div>
+      <ul>
+        <li>All five moods</li>
+        <li>Songs up to 32 bars, about 80 seconds</li>
+        <li>See the whole song at once</li>
+        <li>As many songs as you like</li>
+        <li>Videos without the mark</li>
+      </ul>
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="print display"><span>32 bars</span><span>80 seconds</span></p>
+    </article>
+  </div>
+  <p class="terms">Noodle Plus is a subscription, yearly or monthly. The yearly plan starts with 7 days free. You see the price before you start. It renews until you cancel. Cancel any time in Settings. <a href="support.html#plus">More about Plus</a></p>
+</section>
+</main>
+
+<!-- 5. The foot: the status, set as a poster title in the visitor's mood, with Noodle standing on it. -->
+<footer class="foot m-dusk">
+  <div class="foot-title">
+    <h2 class="display fit" data-cap=".14" data-soon="title"><span>Coming soon</span><span>to the App Store.</span></h2>
+    <svg class="stander" viewBox="-21 -9 42 76" aria-hidden="true"></svg>
+  </div>
+  <p class="req">For iPhone and iPad, with iOS 26 or later.</p>
+  <p class="acts"><button class="capsule share" type="button">Send it to a friend</button></p>
+  <nav aria-label="More"><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></nav>
+</footer>
+<div class="getbar"></div>
+
+<script src="noodle.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
